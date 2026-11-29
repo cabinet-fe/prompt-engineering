@@ -38,7 +38,7 @@
 1. 读 .agents/cooking/<feature>/tasks/<Pn>.md 与 spec.md 里相关验收标准。
 2. node .agents/scripts/cooking.mjs set <feature> <Pn> 实现 进行中
 3. 做清单项并勾选。收尾前跑仓库已有、覆盖改动文件的 lint / typecheck / 测试（收窄到单文件 / 单包）；存在 .agents/docs/ACCEPTANCE.md 时跑本阶段「完成标准」里的必跑项。不过不算完成；不为此新装工具或新建配置。
-4. 文档：按根 AGENTS.md「收尾」第 1 条当轮更新。spec「架构影响」落在本阶段的条目，以及做着做着才发现的架构级变更，都当轮改 ARCHITECTURE.md 与对应 CODE-MAP.md（口径见 <engineering>/setup/references/code-map-update.md）。不改 DEV-STANDARDS.md / SMELLS.md / INSTRUCTIONS.md / PROJECT.md，需要改的写进汇报。
+4. 文档：按根 AGENTS.md「收尾」当轮更新。spec「架构影响」落在本阶段的条目，以及做着做着才发现的架构级变更，都当轮改 ARCHITECTURE.md 与对应 CODE-MAP.md（口径见 <engineering>/setup/references/code-map-update.md）。不改 DEV-STANDARDS.md / SMELLS.md / INSTRUCTIONS.md / PROJECT.md，需要改的写进汇报。
 5. node .agents/scripts/cooking.mjs set <feature> <Pn> 实现 完成
 禁止 git stash、git checkout --、git clean 等清除或回滚工作区的操作；工作区里非本轮的脏文件绕开，不纳入汇报。
 不要派 review、不要提交、不要实现其它阶段。状态只经 cooking.mjs set 改；脚本报错（非法转移、前置未满足）原文汇报，不要绕过。

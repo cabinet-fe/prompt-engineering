@@ -28,7 +28,7 @@ npx skills add cabinet-fe/prompt-engineering -g              # 装到所有项�
 | 需求含糊，边界还没定 | `explore` |
 | 多阶段大功能，全自动跑完 | `rush` |
 | 先看清规格与阶段切分，再跑实现 | `blueprint` → `rush <feature>` |
-| 日常开发、改 bug、小功能 | 直接对话，收尾按根 `AGENTS.md` 自动更新文档并做独立评审 |
+| 日常开发、改 bug、小功能 | 直接对话，收尾按根 `AGENTS.md` 自动更新文档（需要把关再调 `review`） |
 | 只想让人评一遍现有改动 | `review` |
 | 发现已有文档漏改，或需批量对齐 / 新增文档 | `sync-docs` |
 

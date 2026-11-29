@@ -73,7 +73,7 @@ CODE-MAP 何时改见 [code-map-update.md](references/code-map-update.md)。已�
 
 ### 6. 汇报
 
-列出写入的路径，每个文件一句话。不要把流程教程写进 `AGENTS.md`。提醒：流程可选；技能默认不自动触发；任何会话收尾都会按根 `AGENTS.md`「收尾」更新文档并评审；`.agents/docs` 漏改跑 `sync-docs`；脚本 / 根 `AGENTS.md` 走样再跑更新模式。
+列出写入的路径，每个文件一句话。不要把流程教程写进 `AGENTS.md`。提醒：流程可选；技能默认不自动触发；任何会话收尾都会按根 `AGENTS.md`「收尾」更新文档；需要独立评审时显式调用 `review`；`.agents/docs` 漏改跑 `sync-docs`；脚本 / 根 `AGENTS.md` 走样再跑更新模式。
 
 「汇报」完成之后、以及「更新模式」正常结束之后：用 `交互式提问` 询问是否为编码加一层验收保障（token 与工时会明显增加）。
 选否或跳过：不生成验收文件、不代跑 `acceptance`。选是：只提示显式调用 `acceptance`。

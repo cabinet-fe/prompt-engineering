@@ -69,9 +69,9 @@
       <aside class="side-briefs">
         <h3 class="brief-title">三个核心优势</h3>
         <article class="brief">
-          <h4>收尾自动同步文档与独立评审</h4>
-          <p><code>setup</code> 在根 <code>AGENTS.md</code> 写入「收尾」约定：无论走工作流还是日常直接对话，交付前都会当场更新受影响的架构、地图或约定文档，非琐碎改动自动派独立子代理做 git 审查。</p>
-          <p class="brief-meta mono-caps">AGENTS.md 收尾 · 精准更新 · 独立审查</p>
+          <h4>收尾自动同步文档，按需独立评审</h4>
+          <p><code>setup</code> 在根 <code>AGENTS.md</code> 写入「收尾」约定：无论走工作流还是日常直接对话，交付前都会当场更新受影响的架构、地图或约定文档；需要严格把关时再通过 <code>review</code> 或 <code>rush</code> 派独立子代理做审查。</p>
+          <p class="brief-meta mono-caps">AGENTS.md 收尾 · 精准更新 · 按需审查</p>
         </article>
         <article class="brief">
           <h4>识别实际版本，杜绝幻觉</h4>
@@ -120,7 +120,7 @@
       <div class="pick-note bordered-boxout" id="pick-note" aria-live="polite">
         <p class="pick-note-label mono-caps">推荐命令</p>
         <p class="pick-note-cmd"><code id="pick-cmd" class="mono">setup</code></p>
-        <p class="pick-note-desc" id="pick-desc">新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入索引与「收尾」约定——后续无论走工作流还是直接对话，交付前都会自动更新文档并触发独立审查。</p>
+        <p class="pick-note-desc" id="pick-desc">新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入索引与「收尾」约定——后续无论走工作流还是直接对话，交付前都会自动更新受影响文档；需要独立审查时按需调用 review。</p>
       </div>
     </div>
 
@@ -184,7 +184,7 @@
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
           <p><b>适用场景：</b>新仓库首次接入，或技术栈、架构分层发生重大调整时。</p>
-          <p><b>具体功能：</b>与你沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，写入 <code>PROJECT.md</code> 等底座文件，并在根 <code>AGENTS.md</code> 写入按需索引与「收尾」约定（交付前更新文档、非琐碎改动派独立子代理评审）。</p>
+          <p><b>具体功能：</b>与你沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，写入 <code>PROJECT.md</code> 等底座文件，并在根 <code>AGENTS.md</code> 写入按需索引与「收尾」约定（交付前自动更新受影响文档）。</p>
           <p><b>常用命令：</b><code>setup</code></p>
           <p><b>使用提示：</b>完成后运行预检脚本应显示 PASS。其他工程技能若发现未初始化会暂停并提示先运行 setup。</p>
         </div>
@@ -246,7 +246,7 @@
           <p><b>适用场景：</b>需求明确的大中型功能开发，希望自动推进规格拆解、并行编码、逐阶段审查、提交与归档；或流程进行到一半，想从当前进度继续。</p>
           <p><b>具体功能：</b>读取当前进度断点续跑：可在流程起点、explore / blueprint / 阶段实现与 review 之后的任意位置接手，自动补齐剩余环节。无依赖阶段并行开发，单阶段完成即刻审查，未通过自动返工闭环，全部通过后自动归档。</p>
           <p><b>常用命令：</b><code>rush 审批单支持批量转办</code> 或 <code>rush approval-batch-transfer</code></p>
-          <p><b>使用提示：</b>适合多阶段大功能；日常简单修改直接对话开发即可，收尾会自动更新文档并做独立评审。</p>
+          <p><b>使用提示：</b>适合多阶段大功能；日常简单修改直接对话开发即可，收尾会自动更新文档，需要把关时再调用 review。</p>
         </div>
       </button>
 
@@ -499,7 +499,7 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
       <div class="start-col">
         <h3 class="start-h">② 两种常见使用方式</h3>
         <div class="cmd-block">
-          <p class="cmd-comment mono-caps"># 日常开发 / 小改动：直接对话，收尾自动更新文档并独立审查</p>
+          <p class="cmd-comment mono-caps"># 日常开发 / 小改动：直接对话，收尾自动更新文档</p>
           <div class="cmd-line"><code class="mono">把 UserCard 的头像换成懒加载</code></div>
         </div>
         <div class="cmd-block">
@@ -519,9 +519,9 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
 ├── scripts/    预检 precheck、任务管理 cooking
 │               与规范模板
 └── cooking/    临时开发记录（gitignore，不提交）
-AGENTS.md       根索引 + 收尾约定（按需读文档、交付前同步文档与独立评审）</pre>
+AGENTS.md       根索引 + 收尾约定（按需读文档、交付前同步文档）</pre>
         </div>
-        <p class="start-note">根 <code>AGENTS.md</code> 既是按需读取的文档索引，也约束任何会话收尾时同步受影响文档并做独立审查；<code>INSTRUCTIONS.md</code> 存放用户自定义指令，由用户直接维护。任务完成后 <code>cooking/</code> 临时记录会自动清除。</p>
+        <p class="start-note">根 <code>AGENTS.md</code> 既是按需读取的文档索引，也约束任何会话收尾时同步受影响文档；<code>INSTRUCTIONS.md</code> 存放用户自定义指令，由用户直接维护。任务完成后 <code>cooking/</code> 临时记录会自动清除。</p>
       </div>
 
       <div class="start-col">

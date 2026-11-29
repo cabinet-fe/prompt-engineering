@@ -1,7 +1,7 @@
 ---
 name: review
 description: >
-  只评不改代码。仅用户显式调用 review，或由 rush、根 AGENTS.md「收尾」按流程触发时使用。
+  只评不改代码。仅用户显式调用 review，或由 rush 按流程触发时使用。
 ---
 
 # review
