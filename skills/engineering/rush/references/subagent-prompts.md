@@ -12,7 +12,7 @@
 前置检查已通过，项目类别：<类别>。
 先读 <engineering>/blueprint/SKILL.md 并完整执行，产出 spec.md 与 tasks/Pn.md。
 输入：用户已明确的需求；若存在则加上 .agents/cooking/<feature>/goal.md
-不要改代码。没有可判定的验收标准时不要编，汇报应改走 explore。
+不要改代码。没有可判定的验收标准时不要编，汇报应改走 settle。
 完成后只汇报：spec 路径、是否用了 goal、「架构影响」（无，或条目原文）、阶段列表、依赖、现在可做的 Pn（以 cooking.mjs status 输出为准）。
 ```
 

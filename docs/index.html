@@ -90,7 +90,7 @@
   <!-- ================= 跑马灯分隔带 ================= -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-inner mono-caps">
-      <span>setup ✳ explore ✳ blueprint ✳ rush ✳ review ✳ sync-docs ✳ acceptance ✳ TypeScript ✳ Node ✳ Go ✳ Rust ✳ Vue ✳ React ✳ Svelte ✳ Gin ✳ frontend-expert ✳ backend-expert ✳ git-commit ✳ build-lib-skill ✳ analysis ✳ docs-gen ✳ docs-search ✳ release ✳ docs-server ✳&nbsp;</span>
+      <span>setup ✳ settle ✳ blueprint ✳ rush ✳ review ✳ sync-docs ✳ acceptance ✳ TypeScript ✳ Node ✳ Go ✳ Rust ✳ Vue ✳ React ✳ Svelte ✳ Gin ✳ frontend-expert ✳ backend-expert ✳ git-commit ✳ build-lib-skill ✳ analysis ✳ docs-gen ✳ docs-search ✳ release ✳ docs-server ✳&nbsp;</span>
     </div>
   </div>
 
@@ -131,7 +131,7 @@
       <div class="flow-track" role="tablist" aria-label="工程流程各环节">
         <button class="flow-node active" data-flow="setup"><span class="flow-step mono">STEP 1</span><span class="flow-name">setup</span></button>
         <span class="flow-sep" aria-hidden="true">→</span>
-        <button class="flow-node" data-flow="explore"><span class="flow-step mono">STEP 2</span><span class="flow-name">explore</span></button>
+        <button class="flow-node" data-flow="settle"><span class="flow-step mono">STEP 2</span><span class="flow-name">settle</span></button>
         <span class="flow-sep" aria-hidden="true">→</span>
         <button class="flow-node" data-flow="blueprint"><span class="flow-step mono">STEP 3</span><span class="flow-name">blueprint</span></button>
         <span class="flow-sep" aria-hidden="true">→</span>
@@ -145,7 +145,7 @@
         <p class="rush-strip-text">不必从第一步手动走到最后：只要 setup 底座就绪，rush 会读取当前进度，在下面任意位置接手，自动跑完剩余环节直至交付归档。</p>
         <div class="rush-strip-points mono-caps">
           <span>流程起点</span>
-          <span>explore 后</span>
+          <span>settle 后</span>
           <span>blueprint 后</span>
           <span>阶段实现 / review 中途</span>
         </div>
@@ -191,14 +191,14 @@
       </button>
 
       <button class="skill-card cat-engineering" data-cat="engineering">
-        <span class="skill-name mono">explore</span>
+        <span class="skill-name mono">settle</span>
         <span class="skill-one">梳理澄清含糊需求，明确功能边界</span>
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
           <p><b>适用场景：</b>需求想法还不成熟、业务逻辑存在模糊点，需要提前澄清时。</p>
           <p><b>具体功能：</b>只沟通不写代码。将潜在疑问整理为清单并向你提问，直到核心问题全部澄清并经你确认，才推进到 blueprint 拆解或交由 rush 编排。</p>
-          <p><b>常用命令：</b><code>explore 审批单支持批量转办</code></p>
-          <p><b>使用提示：</b>若后续需求发生大幅改动，可再次对该需求运行 explore 重新梳理方案。</p>
+          <p><b>常用命令：</b><code>settle 审批单支持批量转办</code></p>
+          <p><b>使用提示：</b>若后续需求发生大幅改动，可再次对该需求运行 settle 重新梳理方案。</p>
         </div>
       </button>
 
@@ -207,10 +207,10 @@
         <span class="skill-one">一次产出技术规格与可并行的阶段任务</span>
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>需求已经明确（或已通过 explore 梳理完毕），准备拆解大功能并确认规格与阶段切分时。</p>
+          <p><b>适用场景：</b>需求已经明确（或已通过 settle 梳理完毕），准备拆解大功能并确认规格与阶段切分时。</p>
           <p><b>具体功能：</b>一次产出 <code>spec.md</code> 与 <code>tasks/Pn.md</code>：制定可判定的验收标准，标注架构影响，并按依赖切分可并行的阶段任务。</p>
           <p><b>常用命令：</b><code>blueprint approval-batch-transfer</code></p>
-          <p><b>使用提示：</b>需求本身已足够清晰时可直接调用跳过 explore；完成后可直接交由 <code>rush</code> 推进实现。</p>
+          <p><b>使用提示：</b>需求本身已足够清晰时可直接调用跳过 settle；完成后可直接交由 <code>rush</code> 推进实现。</p>
         </div>
       </button>
 
@@ -244,7 +244,7 @@
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
           <p><b>适用场景：</b>需求明确的大中型功能开发，希望自动推进规格拆解、并行编码、逐阶段审查、提交与归档；或流程进行到一半，想从当前进度继续。</p>
-          <p><b>具体功能：</b>读取当前进度断点续跑：可在流程起点、explore / blueprint / 阶段实现与 review 之后的任意位置接手，自动补齐剩余环节。无依赖阶段并行开发，单阶段完成即刻审查，未通过自动返工闭环，全部通过后自动归档。</p>
+          <p><b>具体功能：</b>读取当前进度断点续跑：可在流程起点、settle / blueprint / 阶段实现与 review 之后的任意位置接手，自动补齐剩余环节。无依赖阶段并行开发，单阶段完成即刻审查，未通过自动返工闭环，全部通过后自动归档。</p>
           <p><b>常用命令：</b><code>rush 审批单支持批量转办</code> 或 <code>rush approval-batch-transfer</code></p>
           <p><b>使用提示：</b>适合多阶段大功能；日常简单修改直接对话开发即可，收尾会自动更新文档，需要把关时再调用 review。</p>
         </div>
@@ -504,7 +504,7 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
         </div>
         <div class="cmd-block">
           <p class="cmd-comment mono-caps"># 多阶段大功能：先看清规格再跑，或直接 rush 全自动编排</p>
-          <div class="cmd-line"><code class="mono">explore 审批单想支持批量转办</code></div>
+          <div class="cmd-line"><code class="mono">settle 审批单想支持批量转办</code></div>
           <div class="cmd-line"><code class="mono">blueprint approval-batch-transfer</code></div>
           <div class="cmd-line"><code class="mono">rush approval-batch-transfer</code></div>
         </div>

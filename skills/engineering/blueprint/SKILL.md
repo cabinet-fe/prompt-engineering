@@ -6,7 +6,7 @@ description: >
 
 # blueprint
 
-一次产出 `spec.md` 与 `tasks/Pn.md`，不改业务代码。explore 不是前置：没有 `goal.md` 也可以写。需求还写不成可判定的验收标准：停止，建议先 `explore`，不要在本技能里开问答。
+一次产出 `spec.md` 与 `tasks/Pn.md`，不改业务代码。settle 不是前置：没有 `goal.md` 也可以写。需求还写不成可判定的验收标准：停止，建议先 `settle`，不要在本技能里开问答。
 
 ## 前置检查
 
@@ -20,7 +20,7 @@ description: >
 - **未命中且参数非空**：仅一段 `kebab-case`（无空格、无中文）当作新标识，需求来自本对话；否则整段是需求描述，生成 `kebab-case` slug 新开。
 - **参数为空**：cooking 0 个则从对话生成 slug 新开；1 个则用它；多个则问。
 
-已有单位先运行 `node .agents/scripts/cooking.mjs status <feature>`：`goal.md：未确认` → 停止，正在 explore。
+已有单位先运行 `node .agents/scripts/cooking.mjs status <feature>`：`goal.md：未确认` → 停止，正在 settle。
 
 ## 工作流
 
@@ -41,7 +41,7 @@ description: >
 
 ## 增量补阶段
 
-单位已有 `tasks/` 时的唯一模式：为已通过阶段的回归或漏项追加一个新阶段，不重拆。没有回归 / 补漏描述则停止，向调用方要，不要自己找回归。要改需求、重排既有阶段：不走本节，让用户先 `explore`（会删掉 spec 与 tasks 重来）。
+单位已有 `tasks/` 时的唯一模式：为已通过阶段的回归或漏项追加一个新阶段，不重拆。没有回归 / 补漏描述则停止，向调用方要，不要自己找回归。要改需求、重排既有阶段：不走本节，让用户先 `settle`（会删掉 spec 与 tasks 重来）。
 
 1. 新建 `tasks/P<n+1>.md`（现有最大编号 +1），清单只含修复项与回归用例；`ACCEPTANCE.md` 追加规则同「工作流」。
 2. 「前置任务」写被修复的阶段，依赖它且尚未评审通过的阶段也一并列入。已通过阶段作前置合法。

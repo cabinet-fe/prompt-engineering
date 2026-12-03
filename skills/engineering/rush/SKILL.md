@@ -10,7 +10,7 @@ description: >
 
 ## 前置检查
 
-整条流程只跑一次，在主对话跑：运行 `node .agents/scripts/precheck.mjs`，FAIL 则停止，提示用户执行 `setup`，不要代跑；PASS 输出带项目类别。之后每份子代理任务书都写上 `前置检查已通过，项目类别：<类别>`，子代理不再跑；主对话内执行的 explore 也不再跑。
+整条流程只跑一次，在主对话跑：运行 `node .agents/scripts/precheck.mjs`，FAIL 则停止，提示用户执行 `setup`，不要代跑；PASS 输出带项目类别。之后每份子代理任务书都写上 `前置检查已通过，项目类别：<类别>`，子代理不再跑；主对话内执行的 settle 也不再跑。
 
 ## 参数
 
@@ -22,15 +22,15 @@ description: >
 
 ## 主对话做什么
 
-1. **从「下一步」接着跑**：已有单位运行 `node .agents/scripts/cooking.mjs status <feature>`，按输出的「下一步」进入 explore / blueprint / 实现循环 / 归档。不自己查 `goal.md`、`spec.md`、`tasks/` 是否存在。「下一步」为 blueprint 且 `goal.md：无`，或新开单位（目录尚不存在，不跑脚本）：存在「不问就可能做错」的歧义才 explore，否则直接 blueprint。
-2. **explore 留在主对话执行**：读 `explore/SKILL.md` 并执行，直到 `goal.md` 为 `已确认`。查事实派子代理。确认后不换会话继续；下游输入只有 `goal.md`，问答内容不写进任务书。
+1. **从「下一步」接着跑**：已有单位运行 `node .agents/scripts/cooking.mjs status <feature>`，按输出的「下一步」进入 settle / blueprint / 实现循环 / 归档。不自己查 `goal.md`、`spec.md`、`tasks/` 是否存在。「下一步」为 blueprint 且 `goal.md：无`，或新开单位（目录尚不存在，不跑脚本）：存在「不问就可能做错」的歧义才 settle，否则直接 blueprint。
+2. **settle 留在主对话执行**：读 `settle/SKILL.md` 并执行，直到 `goal.md` 为 `已确认`。查事实派子代理。确认后不换会话继续；下游输入只有 `goal.md`，问答内容不写进任务书。
 3. **blueprint**：按 [subagent-prompts.md](references/subagent-prompts.md) 派一个子代理。spec 有「架构影响」照常继续：落到哪个阶段，该阶段的实现子代理当轮改 `ARCHITECTURE.md` 与 `CODE-MAP.md`，review 核对。
 4. **实现循环**：见「并行」。每个阶段一个实现子代理，返回后派该阶段 review 子代理。
 5. **提交节奏**：本对话当 review 派发方。阶段 review 通过后执行 `git-commit` 技能（auto 模式），只暂存并提交该阶段的改动文件。
 6. **主对话只读**：`goal.md` 的「需求目标」、`cooking.mjs status` 的输出、子代理汇报的结论与阻塞项。不读 `tasks/P*.md`、spec 全文、`reviews/` 正文。脚本报错（成环、状态非法）：停下，原文给用户。
 7. **返工闭环**：review 不通过：派该阶段实现子代理返工（任务书写返工行），完成后再派 review（写返工行，「改动文件」只填返工汇报的路径）。单阶段最多自动返工 3 轮；超限仍不通过，或子代理执行异常：停下，把阻塞项给用户。
 8. **已通过阶段回归**：后续阶段的实现 / review 汇报或冒烟发现已通过阶段回归：按「blueprint 增量补阶段」任务书派子代理（带回归描述与根因），返回后按「并行」推进新阶段；不回退已通过状态、不开新单位。属需求变化走下条。
-9. **进行中改需求**：不再派新的实现 / review 子代理，在主对话执行 explore 的「改已有单位」流程；`goal.md` 重新 `已确认` 后回到第 3 步。
+9. **进行中改需求**：不再派新的实现 / review 子代理，在主对话执行 settle 的「改已有单位」流程；`goal.md` 重新 `已确认` 后回到第 3 步。
 10. **归档**：`status` 输出「可归档：是」且「评审文件：一致」→ 删除 `.agents/cooking/<feature>/`，不新建任何文件。
 11. **没有子代理工具**：主对话按同一顺序亲自执行 blueprint 与各阶段实现（遵守实现任务书的全部约束），并行改串行；到 review 必须停止，不得在主对话代评。
 

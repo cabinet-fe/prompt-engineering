@@ -13,12 +13,12 @@
       desc: "新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入索引与「收尾」约定——后续无论走工作流还是直接对话，交付前都会自动更新受影响文档；需要独立审查时按需调用 review。"
     },
     vague: {
-      cmd: "explore → blueprint → rush",
-      desc: "需求含糊或边界不清时使用。explore 只沟通梳理、不写代码，逐一澄清歧义并在你确认无误后才推进到 blueprint 拆解和 rush 实现，避免方向跑偏。"
+      cmd: "settle → blueprint → rush",
+      desc: "需求含糊或边界不清时使用。settle 只沟通梳理、不写代码，逐一澄清歧义并在你确认无误后才推进到 blueprint 拆解和 rush 实现，避免方向跑偏。"
     },
     rush: {
       cmd: "rush 审批单支持批量转办",
-      desc: "全自动编排器：可在流程起点或 explore / blueprint / 阶段实现与 review 之后的任意位置介入，读取当前进度断点续跑。无依赖阶段并行开发，每阶段完成即审查，不通过自动返工，全部通过后自动归档，适合大中型功能。"
+      desc: "全自动编排器：可在流程起点或 settle / blueprint / 阶段实现与 review 之后的任意位置介入，读取当前进度断点续跑。无依赖阶段并行开发，每阶段完成即审查，不通过自动返工，全部通过后自动归档，适合大中型功能。"
     },
     steps: {
       cmd: "blueprint → rush <feature>",
@@ -58,9 +58,9 @@
       cmd: "setup",
       desc: "新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入文档索引与「收尾」约定。日常对话与工程技能都基于这套底座运行。"
     },
-    explore: {
-      title: "STEP 2 · explore · 需求探索",
-      cmd: "explore 审批单支持批量转办",
+    settle: {
+      title: "STEP 2 · settle · 需求敲定",
+      cmd: "settle 审批单支持批量转办",
       desc: "只沟通梳理、不改写代码。逐条分析并澄清需求中的不明确之处，向你提问确认。直到所有关键疑惑消除并经你确认，才进入下一阶段。"
     },
     blueprint: {

@@ -65,7 +65,7 @@ description: >
 
 ## 阶段评审
 
-`node .agents/scripts/cooking.mjs status <feature>` 输出 `goal.md：未确认`：停止，正在 explore。不读 `goal.md` 判断。
+`node .agents/scripts/cooking.mjs status <feature>` 输出 `goal.md：未确认`：停止，正在 settle。不读 `goal.md` 判断。
 
 1. 读该 `Pn.md`、`spec.md` 相关段、本阶段改动文件、任务书里的测试结果；做「已有文档」与「评审轴」。`reviews/Pn.md` 的「评审记录」非「无」→ 本轮为返工评审，加读既有记录并按「返工评审收窄」执行。
 2. 按 [review-template.md](references/review-template.md) 写 `.agents/cooking/<feature>/reviews/Pn.md`。

@@ -25,7 +25,7 @@ npx skills add cabinet-fe/prompt-engineering -g              # 装到所有项�
 | 情况 | 走法 |
 | --- | --- |
 | 仓库第一次接入 | `setup`，一次性 |
-| 需求含糊，边界还没定 | `explore` |
+| 需求含糊，边界还没定 | `settle` |
 | 多阶段大功能，全自动跑完 | `rush` |
 | 先看清规格与阶段切分，再跑实现 | `blueprint` → `rush <feature>` |
 | 日常开发、改 bug、小功能 | 直接对话，收尾按根 `AGENTS.md` 自动更新文档（需要把关再调 `review`） |
