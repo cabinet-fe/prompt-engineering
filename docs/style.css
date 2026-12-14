@@ -468,16 +468,16 @@ code {
 .flow-note-cmd { margin-bottom: 12px; }
 .flow-note-desc { color: var(--ink-2); margin: 0; }
 
-/* ---------- rush 介入点（任意环节接手） ---------- */
+/* ---------- rush 跨会话接手 ---------- */
 .rush-strip {
   max-width: 720px;
-  margin: 0 auto 26px;
+  margin: 26px auto 0;
   padding: 14px 20px 16px;
   text-align: center;
   background: var(--paper-crisp);
   border: 1px dashed var(--press-red);
 }
-.rush-strip-tag { color: var(--press-red); margin: 0 0 8px; font-weight: 700; }
+.rush-strip-tag { color: var(--press-red); margin: 0 0 8px; font-weight: 700; text-transform: none; }
 .rush-strip-text { font-size: .92rem; color: var(--ink-2); margin: 0 0 14px; }
 .rush-strip-points {
   display: flex;

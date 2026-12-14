@@ -10,85 +10,86 @@
   const PICKS = {
     first: {
       cmd: "setup",
-      desc: "新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入索引与「收尾」约定——后续无论走工作流还是直接对话，交付前都会自动更新受影响文档；需要独立审查时按需调用 review。"
+      desc: "保留仓库原有指令，整理项目入口、关键决定和文档更新条件。只有确实需要时才补充架构、规范或模块地图。其他工程技能可直接使用。"
     },
     vague: {
-      cmd: "settle → blueprint → rush",
-      desc: "需求含糊或边界不清时使用。settle 只沟通梳理、不写代码，逐一澄清歧义并在你确认无误后才推进到 blueprint 拆解和 rush 实现，避免方向跑偏。"
+      cmd: "settle 订单筛选要支持哪些状态",
+      desc: "先查项目里已有的状态定义，再讨论会改变交付的分歧。输出目标、边界、关键决定和可验证的结果，默认只讨论。"
     },
     rush: {
-      cmd: "rush 审批单支持批量转办",
-      desc: "全自动编排器：可在流程起点或 settle / blueprint / 阶段实现与 review 之后的任意位置介入，读取当前进度断点续跑。无依赖阶段并行开发，每阶段完成即审查，不通过自动返工，全部通过后自动归档，适合大中型功能。"
+      cmd: "rush 让订单列表支持状态筛选",
+      desc: "主会话定范围、做决定。宿主支持时，子代理使用全新上下文调查、实现和评审，只回传结论与证据。确认所有写入结束后，再单独整体验收。"
     },
-    steps: {
-      cmd: "blueprint → rush <feature>",
-      desc: "需求明确但想先确认技术规格、验收标准与阶段切分时，先跑 blueprint 生成 spec 与阶段任务，确认无误后再交给 rush 自动并行实现、审查与归档。"
+    resume: {
+      cmd: "rush order-filter",
+      desc: "把 order-filter 换成此前返回的任务标识。在同一工作区的新会话中，先核对分支、原有改动、当前实现和测试结果，再接手剩余工作。"
     },
     small: {
-      cmd: "直接对话（如：把 UserCard 的头像换成懒加载）",
-      desc: "日常开发、改 Bug 或小功能无需走规格拆解，直接对话编码即可。setup 生成的根 AGENTS.md「收尾」约定会在交付前自动更新受影响文档；如需质量把关，可随时手动调用 review。"
+      cmd: "把 UserCard 的头像换成懒加载",
+      desc: "直接对话即可。按仓库收尾约定更新受影响的已有文档。需要减少主会话中的代码和日志时，单个功能也可以交给 rush。"
     },
     review: {
-      cmd: "review  /  review main  /  review <需求名> P2",
-      desc: "只做代码审查，不修改代码。在独立子代理中比对功能契约、代码规范与逻辑正确性，通过后协助提交，未通过则列出具体阻断项。"
+      cmd: "review main",
+      desc: "独立子代理按指定比较范围检查行为、回归、规范和测试证据，报告问题与验证缺口。只读，不会自动生成提交。"
     },
-    sync: {
-      cmd: "sync-docs src/modules/approval",
-      desc: "日常改动会按根 AGENTS.md「收尾」当轮更新文档；当发现已有文档漏改、需要批量对齐，或需新增自定义文档 / 子包代码地图时调用 sync-docs。"
-    },
-    accept: {
-      cmd: "acceptance",
-      desc: "为项目配置自动化验收标准。先自动扫描现有的测试与构建命令，针对性生成端到端测试或接口验收规范，作为后续开发与审查的硬性指标。"
+    calibrate: {
+      cmd: "setup 校准已有文档",
+      desc: "可限定目录或提交，只修正已与项目事实不符的内容。也可以点名新增一份项目说明或为复杂子包建立代码地图。"
     }
   };
-  const pickChips = [...document.querySelectorAll(".pick-row")];
-  const selectPick = (key) => {
+  const bindChoices = (attribute, render) => {
+    const choices = [...document.querySelectorAll(`[data-${attribute}]`)];
+    const select = (choice) => {
+      for (const button of choices) {
+        const active = button === choice;
+        button.classList.toggle("active", active);
+        button.setAttribute("aria-pressed", String(active));
+      }
+      render(choice.dataset[attribute]);
+    };
+    choices.forEach((button) => button.addEventListener("click", () => select(button)));
+    select(choices.find((button) => button.classList.contains("active")) || choices[0]);
+  };
+  bindChoices("pick", (key) => {
     const p = PICKS[key];
-    if (!p) return;
-    pickChips.forEach((c) => c.classList.toggle("active", c.dataset.pick === key));
     document.getElementById("pick-cmd").textContent = p.cmd;
     document.getElementById("pick-desc").textContent = p.desc;
-  };
-  pickChips.forEach((c) => c.addEventListener("click", () => selectPick(c.dataset.pick)));
+  });
 
-  /* ---------- 流程：节点详情 ---------- */
+  /* ---------- rush 角色分工 ---------- */
   const FLOWS = {
-    setup: {
-      title: "STEP 1 · setup · 初始化底座",
-      cmd: "setup",
-      desc: "新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入文档索引与「收尾」约定。日常对话与工程技能都基于这套底座运行。"
+    main: {
+      title: "主会话 · 明确目标与分工",
+      cmd: "rush 让订单列表支持状态筛选",
+      desc: "明确清空筛选与翻页的行为，确定接口和写入边界。按需委托调查，用简短结果安排下一批工作，只有主会话更新任务状态。"
     },
-    settle: {
-      title: "STEP 2 · settle · 需求敲定",
-      cmd: "settle 审批单支持批量转办",
-      desc: "只沟通梳理、不改写代码。逐条分析并澄清需求中的不明确之处，向你提问确认。直到所有关键疑惑消除并经你确认，才进入下一阶段。"
+    explorer: {
+      title: "探索 · 找到接口与共享入口",
+      cmd: "定位订单查询和分页逻辑",
+      desc: "只读调查现有接口、列表、测试与共享路由，交回关键路径和依赖。恢复任务时核实记录与代码是否一致。位置已知时可以省去这次调查。"
     },
-    blueprint: {
-      title: "STEP 3 · blueprint · 规格与任务切分",
-      cmd: "blueprint approval-batch-transfer",
-      desc: "一次产出技术设计规格（spec.md）与可并行的阶段任务（tasks/Pn.md），制定可判定的验收标准，并标明是否涉及架构级变更。"
+    worker: {
+      title: "实现 · 在指定范围内交付",
+      cmd: "为订单列表接入 status 筛选",
+      desc: "接口确定后，页面和接口可以由不同代理并行实现。共享路由由一人集成。每个代理回报改动路径、接口变化、局部验证和待解决的问题。"
     },
-    rush: {
-      title: "STEP 4 · rush · 并行实现与编排",
-      cmd: "rush approval-batch-transfer",
-      desc: "按阶段依赖自动调度实现子代理并行编码，遵守代码规范并当轮同步文档，每完成一个阶段即刻送交独立审查，全部通过后自动归档。"
+    reviewer: {
+      title: "评审 · 独立核对需求",
+      cmd: "检查翻页和清空筛选是否符合约定",
+      desc: "独立读取指定范围的实际改动和测试证据，检查翻页是否丢失筛选、清空后能否恢复全部。把问题位置和触发条件交给主会话安排返工与复查。"
     },
-    review: {
-      title: "STEP 5 · review · 独立审查与归档",
-      cmd: "review approval-batch-transfer P2",
-      desc: "在独立子代理中审查代码与文档同步情况，主会话只接收审查结果。通过后自动生成本地提交，全部阶段通过时自动清理 cooking 临时目录。"
+    verifier: {
+      title: "验证 · 检查最终工作区",
+      cmd: "联调筛选、翻页、计数与清空操作",
+      desc: "等待所有写入、集成和评审结束，再核对关键路径和回归。报告通过、失败和未验证的条件。修复后重新验收最终版本。"
     }
   };
-  const flowNodes = [...document.querySelectorAll(".flow-node")];
-  const selectFlow = (key) => {
+  bindChoices("flow", (key) => {
     const f = FLOWS[key];
-    if (!f) return;
-    flowNodes.forEach((n) => n.classList.toggle("active", n.dataset.flow === key));
     document.getElementById("flow-title").textContent = f.title;
     document.getElementById("flow-cmd").textContent = f.cmd;
     document.getElementById("flow-desc").textContent = f.desc;
-  };
-  flowNodes.forEach((n) => n.addEventListener("click", () => selectFlow(n.dataset.flow)));
+  });
 
   /* ---------- 技能筛选 ---------- */
   const filterChips = [...document.querySelectorAll(".filter-chip")];

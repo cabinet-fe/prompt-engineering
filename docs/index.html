@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>提示词工程 · 面向 AI Agent 的技能与文档库引擎</title>
-<meta name="description" content="面向 AI Agent 的提示词工程：23 个即装即用的工程技能（流程、语言框架、角色、工具），加一套 docs-server 文档库引擎——让内部库文档跟得上代码、能被 AI 直接检索。">
+<meta name="description" content="面向 AI Agent 的提示词工程：20 个即装即用的技能（流程、语言框架、角色、工具），加一套 docs-server 文档库引擎——让内部库文档跟得上代码、能被 AI 直接检索。">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Noto+Serif+SC:wght@400..900&family=Source+Serif+4:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
@@ -27,7 +27,7 @@
     </h1>
     <div class="edition-line hairline-bottom double-under">
       <span class="mono-caps">工作流</span>
-      <span class="mono-caps">23 个即装即用技能</span>
+      <span class="mono-caps">20 个即装即用技能</span>
       <span class="mono-caps">文档库引擎 docs-server</span>
     </div>
   </div>
@@ -51,13 +51,13 @@
   <!-- ================= 首屏导读 ================= -->
   <section class="front-page" id="highlights">
     <div class="kicker mono-caps">工作流 + 技能库 + 文档库引擎</div>
-    <h2 class="headline-xl">不止是技能包：一套真正的提示词工程</h2>
-    <p class="deck">工作流管住从需求到交付的过程，技能库对齐语言框架的真实写法，文档库引擎让内部库文档跟得上代码、能被 AI 直接检索。</p>
+    <h2 class="headline-xl">从一次对话到多代理协作</h2>
+    <p class="deck">在主会话里定目标、做决定。把检索、编码和验证交给子代理，换个会话也能接着做。</p>
 
     <div class="front-cols">
       <div class="lead-article">
-        <p class="drop-cap">这个仓库分三块。<b>工作流</b>：从需求梳理到交付归档的标准管线，治临时记录乱堆、过程不可控。<b>技能库</b>：23 个即装即用的 Agent 技能，让 AI 对齐项目实际版本、按角色把关，不靠训练数据猜 API。<b>文档库引擎</b>：库维护者把内部库文档推上 docs-server 建全文索引，使用者的 AI 用一个技能检索所有库——内部库的真实用法，不再靠模型猜。</p>
-        <p>工程流程类技能需要<b>显式输入命令调用</b>；语言与框架规范在你编辑对应代码文件时<b>自动生效</b>。安装只要一条命令：</p>
+        <p class="drop-cap">日常改动可以直接对话。想保留主会话的上下文空间，就用 <b>rush</b> 分配任务。每个子代理只接收必要的目标与约束，主会话收到简短结果，再决定下一步。需要中途交接时，在同一工作区用任务标识继续。</p>
+        <p>仓库提供 <b>20 个技能</b>和一套内部文档检索服务。四个工程技能都可以单独安装、点名调用。下面的命令可以选择要安装的技能。</p>
         <div class="install-box bordered-boxout">
           <span class="install-prompt mono">$</span>
           <code class="install-code mono">npx skills add cabinet-fe/prompt-engineering</code>
@@ -90,7 +90,7 @@
   <!-- ================= 跑马灯分隔带 ================= -->
   <div class="ticker" aria-hidden="true">
     <div class="ticker-inner mono-caps">
-      <span>setup ✳ settle ✳ blueprint ✳ rush ✳ review ✳ sync-docs ✳ acceptance ✳ TypeScript ✳ Node ✳ Go ✳ Rust ✳ Vue ✳ React ✳ Svelte ✳ Gin ✳ frontend-expert ✳ backend-expert ✳ git-commit ✳ build-lib-skill ✳ analysis ✳ docs-gen ✳ docs-search ✳ release ✳ docs-server ✳&nbsp;</span>
+      <span>setup ✳ settle ✳ rush ✳ review ✳ TypeScript ✳ Node ✳ Go ✳ Rust ✳ Vue ✳ React ✳ Svelte ✳ Gin ✳ frontend-expert ✳ backend-expert ✳ git-commit ✳ build-lib-skill ✳ analysis ✳ docs-gen ✳ docs-search ✳ release ✳ docs-server ✳&nbsp;</span>
     </div>
   </div>
 
@@ -100,61 +100,60 @@
     <header class="section-head">
       <h2 class="section-title">工作流</h2>
     </header>
-    <p class="section-deck">从含糊需求到交付归档的标准管线。先对号入座选走法，再按环节推进；rush 可在任意环节介入，自动跑完剩余流程。</p>
+    <p class="section-deck">按当前需要选择工具。先讨论需求、直接写代码、独立审查或交给子代理开发，都可以单独开始。</p>
 
     <h3 class="sub-title">按场景快速选用</h3>
-    <p class="sub-deck">对号入座：你当前需要完成什么？点击查看推荐的命令与指引。</p>
+    <p class="sub-deck">点击一项任务，查看推荐用法。</p>
 
     <div class="pick-wrap">
-      <div class="pick-list" role="tablist" aria-label="选择你的情况">
-        <button class="pick-row active" data-pick="first" role="tab">新仓库首次接入</button>
-        <button class="pick-row" data-pick="vague" role="tab">需求还不明确，需要梳理</button>
-        <button class="pick-row" data-pick="rush" role="tab">需求明确，想全自动跑完</button>
-        <button class="pick-row" data-pick="steps" role="tab">先看规格与任务切分，再自动跑</button>
-        <button class="pick-row" data-pick="small" role="tab">日常开发、改 Bug 或小功能</button>
-        <button class="pick-row" data-pick="review" role="tab">仅对现有改动做代码审查</button>
-        <button class="pick-row" data-pick="sync" role="tab">文档漏改，批量对齐或新增</button>
-        <button class="pick-row" data-pick="accept" role="tab">为项目增加自动化验收</button>
+      <div class="pick-list" role="group" aria-label="选择你的情况">
+        <button class="pick-row active" data-pick="first">新仓库首次接入</button>
+        <button class="pick-row" data-pick="vague">需求还不明确，需要梳理</button>
+        <button class="pick-row" data-pick="rush">用子代理开发，减少主会话负担</button>
+        <button class="pick-row" data-pick="resume">在新会话中继续上次的工作</button>
+        <button class="pick-row" data-pick="small">日常开发、改 Bug 或小功能</button>
+        <button class="pick-row" data-pick="review">仅对现有改动做代码审查</button>
+        <button class="pick-row" data-pick="calibrate">文档漏改，批量对齐或新增</button>
       </div>
 
       <div class="pick-note bordered-boxout" id="pick-note" aria-live="polite">
         <p class="pick-note-label mono-caps">推荐命令</p>
         <p class="pick-note-cmd"><code id="pick-cmd" class="mono">setup</code></p>
-        <p class="pick-note-desc" id="pick-desc">新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入索引与「收尾」约定——后续无论走工作流还是直接对话，交付前都会自动更新受影响文档；需要独立审查时按需调用 review。</p>
+        <p class="pick-note-desc" id="pick-desc">保留仓库原有指令，整理项目入口、关键决定和文档更新条件。只有确实需要时才补充架构、规范或模块地图。其他工程技能可直接使用。</p>
       </div>
     </div>
 
-    <h3 class="sub-title">标准工程流程：从初始化到交付归档</h3>
-    <p class="sub-deck">支持分步手动执行，也支持用 <code>rush</code> 在任意环节介入、自动跑完剩余流程。点击各个环节查看具体分工与运转逻辑：</p>
+    <h3 class="sub-title">rush 如何分配工作</h3>
+    <p class="sub-deck">以订单筛选为例，点击角色查看各自收到的任务和需要交回的结果。角色按需派发，主会话始终负责决策。</p>
 
     <div class="flow-board">
-      <div class="flow-track" role="tablist" aria-label="工程流程各环节">
-        <button class="flow-node active" data-flow="setup"><span class="flow-step mono">STEP 1</span><span class="flow-name">setup</span></button>
-        <span class="flow-sep" aria-hidden="true">→</span>
-        <button class="flow-node" data-flow="settle"><span class="flow-step mono">STEP 2</span><span class="flow-name">settle</span></button>
-        <span class="flow-sep" aria-hidden="true">→</span>
-        <button class="flow-node" data-flow="blueprint"><span class="flow-step mono">STEP 3</span><span class="flow-name">blueprint</span></button>
-        <span class="flow-sep" aria-hidden="true">→</span>
-        <button class="flow-node" data-flow="rush"><span class="flow-step mono">STEP 4</span><span class="flow-name">rush</span></button>
-        <span class="flow-sep" aria-hidden="true">→</span>
-        <button class="flow-node" data-flow="review"><span class="flow-step mono">STEP 5</span><span class="flow-name">review</span></button>
-      </div>
-
-      <div class="rush-strip">
-        <p class="rush-strip-tag mono-caps">rush ⚡ 任意环节介入</p>
-        <p class="rush-strip-text">不必从第一步手动走到最后：只要 setup 底座就绪，rush 会读取当前进度，在下面任意位置接手，自动跑完剩余环节直至交付归档。</p>
-        <div class="rush-strip-points mono-caps">
-          <span>流程起点</span>
-          <span>settle 后</span>
-          <span>blueprint 后</span>
-          <span>阶段实现 / review 中途</span>
-        </div>
+      <div class="flow-track" role="group" aria-label="查看主会话与各子代理的分工">
+        <button class="flow-node active" data-flow="main"><span class="flow-step mono">主会话</span><span class="flow-name">rush</span></button>
+        <span class="flow-sep" aria-hidden="true">·</span>
+        <button class="flow-node" data-flow="explorer"><span class="flow-step mono">只读探索</span><span class="flow-name">Explorer</span></button>
+        <span class="flow-sep" aria-hidden="true">·</span>
+        <button class="flow-node" data-flow="worker"><span class="flow-step mono">限定范围实现</span><span class="flow-name">Worker</span></button>
+        <span class="flow-sep" aria-hidden="true">·</span>
+        <button class="flow-node" data-flow="reviewer"><span class="flow-step mono">独立评审</span><span class="flow-name">Reviewer</span></button>
+        <span class="flow-sep" aria-hidden="true">·</span>
+        <button class="flow-node" data-flow="verifier"><span class="flow-step mono">整体验收</span><span class="flow-name">Verifier</span></button>
       </div>
 
       <div class="flow-note bordered-boxout" id="flow-note" aria-live="polite">
-        <p class="flow-note-title" id="flow-title">STEP 1 · setup · 初始化底座</p>
-        <p class="flow-note-cmd"><code id="flow-cmd" class="mono">setup</code></p>
-        <p class="flow-note-desc" id="flow-desc">新仓库只需运行一次。通过简短沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，并在根 AGENTS.md 写入文档索引与「收尾」约定。日常对话与工程技能都基于这套底座运行。</p>
+        <p class="flow-note-title" id="flow-title">主会话 · 明确目标与分工</p>
+        <p class="flow-note-cmd"><code id="flow-cmd" class="mono">rush 让订单列表支持状态筛选</code></p>
+        <p class="flow-note-desc" id="flow-desc">明确清空筛选与翻页的行为，确定接口和写入边界。按需委托调查，用简短结果安排下一批工作，只有主会话更新任务状态。</p>
+      </div>
+
+      <div class="rush-strip">
+        <p class="rush-strip-tag mono-caps">跨会话接手 · rush order-filter</p>
+        <p class="rush-strip-text">假设任务标识为 order-filter，在同一工作区用这条命令续跑。主会话读取本地 state.md，核对实际改动后再决定从哪里继续。</p>
+        <div class="rush-strip-points mono-caps">
+          <span>目标与决策</span>
+          <span>原有改动</span>
+          <span>进度与验证</span>
+          <span>下一步</span>
+        </div>
       </div>
     </div>
   </section>
@@ -163,7 +162,7 @@
   <section id="skills" class="section">
     <div class="section-part mono-caps">PART Ⅱ</div>
     <header class="section-head">
-      <h2 class="section-title">技能库 · 23 个内置技能</h2>
+      <h2 class="section-title">技能库 · 20 个内置技能</h2>
     </header>
     <p class="section-deck">工程流程、语言、框架、角色、工具五类。点击卡片展开详情，查看适用场景、常用命令与使用提示。</p>
 
@@ -180,85 +179,49 @@
 
       <button class="skill-card cat-engineering" data-cat="engineering">
         <span class="skill-name mono">setup</span>
-        <span class="skill-one">为仓库初始化或更新工程底座规范</span>
+        <span class="skill-one">建立项目上下文，校准文档与模块地图</span>
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>新仓库首次接入，或技术栈、架构分层发生重大调整时。</p>
-          <p><b>具体功能：</b>与你沟通确认项目类型，生成架构与规范文档、模块地图及辅助脚本，写入 <code>PROJECT.md</code> 等底座文件，并在根 <code>AGENTS.md</code> 写入按需索引与「收尾」约定（交付前自动更新受影响文档）。</p>
-          <p><b>常用命令：</b><code>setup</code></p>
-          <p><b>使用提示：</b>完成后运行预检脚本应显示 PASS。其他工程技能若发现未初始化会暂停并提示先运行 setup。</p>
+          <p><b>适用场景</b>　首次接入、文档与实现不一致，或需要新增子包地图。</p>
+          <p><b>具体功能</b>　保留项目指令，在根索引中写明哪些资料需要读取、何时更新。架构、特殊规范和大型模块地图按需维护。</p>
+          <p><b>常用命令</b>　<code>setup</code> 或 <code>setup 校准已有文档</code></p>
+          <p><b>使用提示</b>　日常改动按仓库收尾约定维护已有文档。其他技能不要求先初始化。</p>
         </div>
       </button>
 
       <button class="skill-card cat-engineering" data-cat="engineering">
         <span class="skill-name mono">settle</span>
-        <span class="skill-one">梳理澄清含糊需求，明确功能边界</span>
+        <span class="skill-one">澄清目标、范围与验收条件</span>
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>需求想法还不成熟、业务逻辑存在模糊点，需要提前澄清时。</p>
-          <p><b>具体功能：</b>只沟通不写代码。将潜在疑问整理为清单并向你提问，直到核心问题全部澄清并经你确认，才推进到 blueprint 拆解或交由 rush 编排。</p>
-          <p><b>常用命令：</b><code>settle 审批单支持批量转办</code></p>
-          <p><b>使用提示：</b>若后续需求发生大幅改动，可再次对该需求运行 settle 重新梳理方案。</p>
-        </div>
-      </button>
-
-      <button class="skill-card cat-engineering" data-cat="engineering">
-        <span class="skill-name mono">blueprint</span>
-        <span class="skill-one">一次产出技术规格与可并行的阶段任务</span>
-        <span class="skill-cat mono-caps">工程流程</span>
-        <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>需求已经明确（或已通过 settle 梳理完毕），准备拆解大功能并确认规格与阶段切分时。</p>
-          <p><b>具体功能：</b>一次产出 <code>spec.md</code> 与 <code>tasks/Pn.md</code>：制定可判定的验收标准，标注架构影响，并按依赖切分可并行的阶段任务。</p>
-          <p><b>常用命令：</b><code>blueprint approval-batch-transfer</code></p>
-          <p><b>使用提示：</b>需求本身已足够清晰时可直接调用跳过 settle；完成后可直接交由 <code>rush</code> 推进实现。</p>
-        </div>
-      </button>
-
-      <button class="skill-card cat-engineering" data-cat="engineering">
-        <span class="skill-name mono">review</span>
-        <span class="skill-one">在独立子代理中严格审查代码改动</span>
-        <span class="skill-cat mono-caps">工程流程</span>
-        <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>阶段编码完成、或想对当前工作区 / 分支变动做一次严格质量把关时。</p>
-          <p><b>具体功能：</b>只做审查不改代码。在独立子代理中比对功能契约、代码规范、文档同步与逻辑正确性，防止自写自审带来盲区。</p>
-          <p><b>常用命令：</b><code>review</code>、<code>review main</code> 或 <code>review approval-batch-transfer P2</code></p>
-          <p><b>使用提示：</b>审查通过后自动生成本地提交，全部阶段通过时自动清理 cooking 目录；发现阻断问题则列出清单要求返工修复。</p>
-        </div>
-      </button>
-
-      <button class="skill-card cat-engineering" data-cat="engineering">
-        <span class="skill-name mono">sync-docs</span>
-        <span class="skill-one">补漏对齐失真文档，或新增自定义文档</span>
-        <span class="skill-cat mono-caps">工程流程</span>
-        <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>发现已有持久文档漏改、需要批量对齐，或要新增自定义 <code>.agents/docs/</code> 文档与子包 <code>CODE-MAP.md</code> 时。</p>
-          <p><b>具体功能：</b>核对最新代码，精准修订受影响的文档，未受影响的内容绝不乱动。</p>
-          <p><b>常用命令：</b><code>sync-docs</code> 或 <code>sync-docs src/modules/approval</code></p>
-          <p><b>使用提示：</b>日常改动都会按根 <code>AGENTS.md</code>「收尾」当轮同步文档；本命令主要用于事后补漏、批量对齐与新增文档。</p>
+          <p><b>适用场景</b>　需求含糊，或开发过程中出现影响交付的分歧。</p>
+          <p><b>具体功能</b>　先查仓库事实，只询问需要用户决定的事项，给出关键取舍和可观察的验收条件。</p>
+          <p><b>常用命令</b>　<code>settle 订单筛选要支持哪些状态</code></p>
+          <p><b>使用提示</b>　默认只讨论。需要交接时可要求保存结论，开发中的决定由 rush 记入任务状态。</p>
         </div>
       </button>
 
       <button class="skill-card cat-engineering" data-cat="engineering">
         <span class="skill-name mono">rush</span>
-        <span class="skill-one">自动编排开发全流程，可在任意环节介入接手</span>
+        <span class="skill-one">分派子代理，支持独立上下文与跨会话恢复</span>
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>需求明确的大中型功能开发，希望自动推进规格拆解、并行编码、逐阶段审查、提交与归档；或流程进行到一半，想从当前进度继续。</p>
-          <p><b>具体功能：</b>读取当前进度断点续跑：可在流程起点、settle / blueprint / 阶段实现与 review 之后的任意位置接手，自动补齐剩余环节。无依赖阶段并行开发，单阶段完成即刻审查，未通过自动返工闭环，全部通过后自动归档。</p>
-          <p><b>常用命令：</b><code>rush 审批单支持批量转办</code> 或 <code>rush approval-batch-transfer</code></p>
-          <p><b>使用提示：</b>适合多阶段大功能；日常简单修改直接对话开发即可，收尾会自动更新文档，需要把关时再调用 review。</p>
+          <p><b>适用场景</b>　单个功能或多模块开发，想把阅读代码、调试和测试留在子代理中。</p>
+          <p><b>具体功能</b>　按当前依赖分配任务，独立改动可并行。评审和返工完成后，在最终工作区单独验收。</p>
+          <p><b>常用命令</b>　<code>rush 让订单列表支持状态筛选</code> 或 <code>rush order-filter</code></p>
+          <p><b>使用提示</b>　需要宿主支持子代理。可选时关闭历史继承。续跑使用主会话给出的实际标识，状态保留在本地，默认不提交。</p>
         </div>
       </button>
 
       <button class="skill-card cat-engineering" data-cat="engineering">
-        <span class="skill-name mono">acceptance</span>
-        <span class="skill-one">为项目配置可执行的自动化验收标准</span>
+        <span class="skill-name mono">review</span>
+        <span class="skill-one">用独立子代理审查现有改动</span>
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
-          <p><b>适用场景：</b>需要给项目增加端到端测试或接口自动化验证，提高交付质量时。</p>
-          <p><b>具体功能：</b>扫描项目现有的测试和构建命令，针对性推荐适合的自动化测试方案，生成验收规范 <code>ACCEPTANCE.md</code>。</p>
-          <p><b>常用命令：</b><code>acceptance</code></p>
-          <p><b>使用提示：</b>配置后，<code>blueprint</code> 拆解阶段任务时会自动追加验收要求，<code>review</code> 审查时也会以此为硬性标准。</p>
+          <p><b>适用场景</b>　检查工作区、指定路径或相对某个分支的改动。</p>
+          <p><b>具体功能</b>　独立对照需求、代码、受影响的文档和验证证据，按影响报告问题、触发条件和位置。</p>
+          <p><b>常用命令</b>　<code>review</code> 或 <code>review main</code></p>
+          <p><b>使用提示</b>　只读。评审结果中会区分阻塞项、建议和未验证的部分，评审通过不会触发提交。</p>
         </div>
       </button>
 
@@ -490,7 +453,7 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
         <div class="cmd-block">
           <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering" aria-label="复制">复制</button></div>
           <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering --list</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering --list" aria-label="复制">复制</button></div>
-          <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering --skill setup --skill rush</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering --skill setup --skill rush" aria-label="复制">复制</button></div>
+          <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering --skill rush</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering --skill rush" aria-label="复制">复制</button></div>
           <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering -g</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering -g" aria-label="复制">复制</button></div>
         </div>
         <p class="start-note">支持查看列表、按需挑选技能安装，或全局安装（-g）以在所有项目中生效。</p>
@@ -503,25 +466,25 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
           <div class="cmd-line"><code class="mono">把 UserCard 的头像换成懒加载</code></div>
         </div>
         <div class="cmd-block">
-          <p class="cmd-comment mono-caps"># 多阶段大功能：先看清规格再跑，或直接 rush 全自动编排</p>
-          <div class="cmd-line"><code class="mono">settle 审批单想支持批量转办</code></div>
-          <div class="cmd-line"><code class="mono">blueprint approval-batch-transfer</code></div>
-          <div class="cmd-line"><code class="mono">rush approval-batch-transfer</code></div>
+          <p class="cmd-comment mono-caps"># 子代理开发，下一行演示用返回的标识续跑</p>
+          <div class="cmd-line"><code class="mono">rush 让订单列表支持状态筛选</code></div>
+          <div class="cmd-line"><code class="mono">rush order-filter</code></div>
         </div>
       </div>
 
       <div class="start-col">
-        <h3 class="start-h">③ 初始化后的项目目录结构</h3>
+        <h3 class="start-h">③ 项目资料与本地进度</h3>
         <div class="cmd-block tree-block">
-<pre class="mono">.agents/
-├── docs/       项目概况 PROJECT、自定义指令 INSTRUCTIONS；
-│               代码类含架构/规范/地图/坏味道自查
-├── scripts/    预检 precheck、任务管理 cooking
-│               与规范模板
-└── cooking/    临时开发记录（gitignore，不提交）
-AGENTS.md       根索引 + 收尾约定（按需读文档、交付前同步文档）</pre>
+<pre class="mono">AGENTS.md        项目索引与收尾约定
+.agents/
+├── docs/        按需维护的项目资料
+│   ├── PROJECT.md
+│   └── INSTRUCTIONS.md
+└── cooking/     rush 首次使用时创建
+    └── order-filter/
+        └── state.md</pre>
         </div>
-        <p class="start-note">根 <code>AGENTS.md</code> 既是按需读取的文档索引，也约束任何会话收尾时同步受影响文档；<code>INSTRUCTIONS.md</code> 存放用户自定义指令，由用户直接维护。任务完成后 <code>cooking/</code> 临时记录会自动清除。</p>
+        <p class="start-note">项目资料可以随仓库共享。任务状态只保存在当前工作区，由主会话维护。交付后保留最后的验证依据。</p>
       </div>
 
       <div class="start-col">
