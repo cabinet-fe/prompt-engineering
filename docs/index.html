@@ -57,7 +57,7 @@
     <div class="front-cols">
       <div class="lead-article">
         <p class="drop-cap">日常改动可以直接对话。想保留主会话的上下文空间，就用 <b>rush</b> 分配任务。每个子代理只接收必要的目标与约束，主会话收到简短结果，再决定下一步。需要中途交接时，在同一工作区用任务标识继续。</p>
-        <p>仓库提供 <b>20 个技能</b>和一套内部文档检索服务。四个工程技能都可以单独安装、点名调用。下面的命令可以选择要安装的技能。</p>
+        <p>仓库提供 <b>20 个技能</b>和一套内部文档检索服务。<code>settle</code> 可独立使用，安装 <code>rush</code> 时请一并安装 <code>settle</code>。下面的命令可以选择要安装的技能。</p>
         <div class="install-box bordered-boxout">
           <span class="install-prompt mono">$</span>
           <code class="install-code mono">npx skills add cabinet-fe/prompt-engineering</code>
@@ -195,9 +195,9 @@
         <span class="skill-cat mono-caps">工程流程</span>
         <div class="skill-detail" hidden>
           <p><b>适用场景</b>　需求含糊，或开发过程中出现影响交付的分歧。</p>
-          <p><b>具体功能</b>　先查仓库事实，只询问需要用户决定的事项，给出关键取舍和可观察的验收条件。</p>
+          <p><b>具体功能</b>　先查仓库事实，用交互式提问只问需要用户决定的事项，给出关键取舍和可观察的验收条件，并随时写入任务状态。</p>
           <p><b>常用命令</b>　<code>settle 订单筛选要支持哪些状态</code></p>
-          <p><b>使用提示</b>　默认只讨论。需要交接时可要求保存结论，开发中的决定由 rush 记入任务状态。</p>
+          <p><b>使用提示</b>　不写业务代码。用 <code>settle &lt;feature&gt;</code> 续谈，收敛后用 <code>rush &lt;feature&gt;</code> 接着开发；明确说只讨论时不写文件。</p>
         </div>
       </button>
 
@@ -209,7 +209,7 @@
           <p><b>适用场景</b>　单个功能或多模块开发，想把阅读代码、调试和测试留在子代理中。</p>
           <p><b>具体功能</b>　按当前依赖分配任务，独立改动可并行，多阶段需求按粗粒度里程碑自动连续推进。评审和返工完成后，在最终工作区完成整体验收。</p>
           <p><b>常用命令</b>　<code>rush 让订单列表支持状态筛选</code> 或 <code>rush order-filter</code></p>
-          <p><b>使用提示</b>　需要宿主支持子代理。可选时关闭历史继承。续跑使用主会话给出的实际标识，状态保留在本地；里程碑或整体验收通过且归属明确时默认本地提交，不自动推送。</p>
+          <p><b>使用提示</b>　依赖 <code>settle</code>，需要宿主支持子代理。可选时关闭历史继承。续跑使用主会话给出的实际标识，状态保留在本地；里程碑或整体验收通过且归属明确时默认本地提交，不自动推送。</p>
         </div>
       </button>
 
@@ -453,7 +453,7 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
         <div class="cmd-block">
           <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering" aria-label="复制">复制</button></div>
           <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering --list</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering --list" aria-label="复制">复制</button></div>
-          <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering --skill rush</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering --skill rush" aria-label="复制">复制</button></div>
+          <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering --skill settle rush</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering --skill settle rush" aria-label="复制">复制</button></div>
           <div class="cmd-line"><code class="mono">npx skills add cabinet-fe/prompt-engineering -g</code><button class="copy-btn mono-caps" data-copy="npx skills add cabinet-fe/prompt-engineering -g" aria-label="复制">复制</button></div>
         </div>
         <p class="start-note">支持查看列表、按需挑选技能安装，或全局安装（-g）以在所有项目中生效。</p>
@@ -480,7 +480,7 @@ push-docs.mjs ──HTTP──▶ docs-server ◀──REST── docs-search �
 ├── docs/        按需维护的项目资料
 │   ├── PROJECT.md
 │   └── INSTRUCTIONS.md
-└── cooking/     rush 首次使用时创建
+└── cooking/     settle 或 rush 首次记录任务时创建
     └── order-filter/
         └── state.md</pre>
         </div>
